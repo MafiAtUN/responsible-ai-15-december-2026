@@ -27,7 +27,7 @@
 <a class="skip" href="#main">Skip to content</a>
 {#if data.preview}
 	<aside class="banner" aria-label="Status of this site">
-		<strong>Preview under review.</strong> Not an official record and not for circulation. Quotations from automatic transcripts may contain errors.
+		<strong>Preview under review.</strong> Not an official record. Quotations from automatic transcripts may contain errors.
 	</aside>
 {/if}
 <header class="site">
