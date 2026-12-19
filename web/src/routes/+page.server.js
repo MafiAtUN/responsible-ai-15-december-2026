@@ -1,6 +1,6 @@
 import {
 	units, sentences, byUnit, U, E, S, T, fams, topics, topicsLite, CATS, REGIONS, G, groups, speakersLite, statementEntities, stateEntities,
-	entities, speakers, who, hasAct, topicRows, topicCount, sentenceFamilies, languages, absent, method, groupSpeakers, N_STATEMENTS, N_STATES, groupsFile, catOf
+	entities, speakers, who, hasAct, KIND_LABEL, topicRows, topicCount, sentenceFamilies, languages, absent, method, groupSpeakers, N_STATEMENTS, N_STATES, groupsFile, catOf
 } from '$lib/server/data.js';
 
 const kindCount = (k) => units.filter((u) => u.kind === k).length;
@@ -83,6 +83,78 @@ function keywordRows() {
 		.sort((a, b) => b.n - a.n);
 }
 
+// The Hall as a fan of 193 seats, one for each Member State, in five wedges for the regional groups.
+// Within a wedge the States that took the floor sit nearest the rostrum, in speaking order; the rest follow in alphabetical order.
+// It is a drawing of who spoke, not the seating plan of the Hall.
+function fan() {
+	const W = 900, CX = 450, CY = 452, ROWS = 8, R0 = 168, R1 = 438, EDGE = 1.2, GAP = 2.6;
+	const names = groupsFile.names;
+	const isoOf = Object.fromEntries(Object.entries(names).map(([k, v]) => [v, k]));
+	const stateOf = Object.fromEntries(stateEntities.map((e) => [e.iso3, e]));
+	const statementNo = Object.fromEntries(statementEntities.map((e, i) => [e.id, i + 1]));
+	const cover = {};
+	for (const e of statementEntities.filter((x) => x.kind === 'group')) {
+		const sf = groupsFile.spoke_for[e.units[0]];
+		const members = new Set(sf?.known ? sf.members : []);
+		const by = isoOf[e.deliveredBy];
+		if (by) members.add(by);
+		for (const m of members) (cover[m] ??= []).push({ id: e.id, name: e.short, by: by === m });
+	}
+	const rs = Array.from({ length: ROWS }, (_, i) => R0 + (i * (R1 - R0)) / (ROWS - 1));
+	const sumR = rs.reduce((a, b) => a + b, 0);
+	const usable = 180 - 2 * EDGE - GAP * (REGIONS.length - 1);
+	const rd = (v) => Math.round(v * 10) / 10;
+	const at = (r, deg) => [rd(CX + r * Math.cos((deg * Math.PI) / 180)), rd(CY - r * Math.sin((deg * Math.PI) / 180))];
+	const collator = new Intl.Collator('en');
+	const seats = [];
+	const wedges = [];
+	let a = 180 - EDGE;
+	for (const rid of REGIONS) {
+		const members = G[rid].members;
+		const n = members.length;
+		const width = (usable * n) / groupsFile.un_members;
+		// seats in each row, in proportion to the length of the row
+		const quota = rs.map((r) => (n * r) / sumR);
+		const count = quota.map(Math.floor);
+		const rest = quota.map((q, i) => [q - count[i], i]).sort((x, y) => y[0] - x[0]);
+		for (let k = 0; k < n - quota.reduce((s, q) => s + Math.floor(q), 0); k++) count[rest[k][1]]++;
+		const pos = [];
+		rs.forEach((r, i) => {
+			for (let j = 0; j < count[i]; j++) pos.push(at(r, a - ((j + 0.5) * width) / count[i]));
+		});
+		const rank = (iso) => (stateOf[iso] ? 0 : cover[iso] ? 1 : 2);
+		const ordered = [...members].sort((x, y) => rank(x) - rank(y) || (stateOf[x] && stateOf[y] ? stateOf[x].order - stateOf[y].order : collator.compare(names[x], names[y])));
+		ordered.forEach((iso, i) => {
+			const e = stateOf[iso];
+			seats.push({
+				x: pos[i][0], y: pos[i][1], n: names[iso], r: rid,
+				...(e ? { id: e.id, o: e.order, no: statementNo[e.id] } : {}),
+				...(cover[iso] ? { g: cover[iso] } : {})
+			});
+		});
+		const mid = a - width / 2;
+		const [lx, ly] = at(R1 + 30, mid);
+		wedges.push({
+			id: rid, label: G[rid].label, n: members.filter((m) => stateOf[m]).length, N: n,
+			x: rd(lx / W), y: rd(ly) , side: mid > 125 ? 'l' : mid < 55 ? 'r' : 't'
+		});
+		a -= width + GAP;
+	}
+	// The rostrum: every speaker who was not a Member State speaking in its national capacity.
+	const others = speakers.filter((e) => e.cat !== 'state');
+	const arc = (items, r, from, to) => items.map((e, i) => ({ ...at(r, items.length === 1 ? 90 : from - (i * (from - to)) / (items.length - 1)), e }));
+	const rostrum = [
+		...arc(others.filter((e) => e.cat === 'group' || e.cat === 'observer'), 112, 170, 10),
+		...arc(others.filter((e) => e.cat === 'invited'), 64, 160, 20),
+		...others.filter((e) => e.cat === 'pga').map((e) => ({ 0: CX, 1: CY - 14, e }))
+	].map((p) => ({ x: p[0], y: p[1], id: p.e.id, n: p.e.short, c: p.e.cat, k: KIND_LABEL[p.e.kind], o: p.e.order }));
+	const H = CY + 12;
+	wedges.forEach((w) => (w.y = rd(w.y / H)));
+	const spoke = seats.filter((s) => s.id).length;
+	const attributed = seats.filter((s) => !s.id && s.g).length;
+	return { W, H, CX, CY, seats, wedges, rostrum, spoke, attributed, silent: seats.length - spoke - attributed, total: seats.length, statements: N_STATEMENTS };
+}
+
 export function load() {
 	const stateRows = (ids) => topicRows(ids, stateEntities, 'Member States');
 	const grpN = (t) => topicCount(t, statementEntities.filter((e) => e.kind === 'group'));
@@ -124,6 +196,7 @@ export function load() {
 			panel: entities.filter((e) => e.kind === 'panel').length, cut: units.filter((u) => u.cut_off).length
 		},
 		hall: {
+			fan: fan(),
 			speakers: speakersLite, topics: topicsLite,
 			families: fams.map((f) => ({ id: f.id, label: f.label, topics: f.topics })),
 			cats: CATS, regions: REGIONS.map((r) => ({ id: r, label: G[r].label }))

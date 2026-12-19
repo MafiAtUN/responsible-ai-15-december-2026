@@ -169,8 +169,8 @@
 <style>
 	.radars {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-		gap: 1.5rem 1rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+		gap: 2rem 1.5rem;
 	}
 	.chk {
 		display: flex !important;

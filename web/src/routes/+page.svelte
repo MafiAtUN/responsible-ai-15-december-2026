@@ -48,30 +48,30 @@
 	</blockquote>
 {/snippet}
 
-<section class="hero">
-	<p class="eyebrow">Informal meeting of the plenary of the General Assembly · New York · 15 December 2026</p>
-	<h1>Responsible AI: A Transformation That Belongs to All</h1>
-	<p class="lede">
-		What the General Assembly Hall said about artificial intelligence in one day: {s.statements} statements, a panel of science, industry and civil society, and the five messages the President drew from
-		them. Every number on this site opens the sentences behind it.
-	</p>
-	<div class="grid three stats">
-		<div class="card stat"><b>{s.statements}</b><span>statements in the plenary segment: {s.groups} on behalf of groups, {s.states} by Member States, {s.observerStates} by observer States, {s.observerOrgs} by observer organizations and {s.civil} by civil society</span></div>
-		<div class="card stat"><b>{s.states} of {s.unMembers}</b><span>Member States took the floor in their national capacity. Others spoke only through a group</span></div>
-		<div class="card stat"><b>{s.sentences.toLocaleString('en')}</b><span>sentences read and sorted into 36 topics. {s.filed} are shown in the wording filed by the speaker; the rest come from the automatic transcript</span></div>
+<section class="hero bleed">
+	<p class="eyebrow">Informal meeting of the plenary of the General Assembly <i aria-hidden="true">·</i> New York <i aria-hidden="true">·</i> 15 December 2026</p>
+	<div class="top">
+		<h1>Responsible AI: <em>A Transformation That Belongs to All</em></h1>
+		<p class="lede">
+			What the General Assembly Hall said about artificial intelligence in one day: {s.statements} statements, a panel of science, industry and civil society, and the five messages the President drew from
+			them. Every number on this site opens the sentences behind it.
+		</p>
 	</div>
-	<p class="note">
-		<strong>How to read this site.</strong> It reports what was said and does not assess it. Counts are given with their denominators. A speaker who did not raise a subject was silent on it;
-		silence is not opposition, and national statements were limited to two minutes. Underlined numbers open the sentences they count.
-	</p>
+	<div id="hall">
+		<h2 class="sr">The Hall</h2>
+		<Hall {...data.hall} />
+	</div>
+	<dl class="stats">
+		<div><dt>{s.statements}</dt><dd>statements in the plenary segment: {s.groups} on behalf of groups, {s.states} by Member States, {s.observerStates} by observer States, {s.observerOrgs} by observer organizations and {s.civil} by civil society</dd></div>
+		<div><dt>{s.states} <small>of {s.unMembers}</small></dt><dd>Member States took the floor in their national capacity. Others spoke only through a group</dd></div>
+		<div><dt>{s.sentences.toLocaleString('en')}</dt><dd>sentences read and sorted into 36 topics. {s.filed} are shown in the wording filed by the speaker; the rest come from the automatic transcript</dd></div>
+	</dl>
 </section>
 
-<section id="hall">
-	<h2>The Hall</h2>
-	<Figure id="the-hall" title="{data.hall.speakers.length} speakers took the floor across the day" subtitle="One mark for each speaker, in speaking order. The four panellists and the President each appear once.">
-		<Hall {...data.hall} />
-	</Figure>
-</section>
+<p class="note read">
+	<strong>How to read this site.</strong> It reports what was said and does not assess it. Counts are given with their denominators. A speaker who did not raise a subject was silent on it;
+	silence is not opposition, and national statements were limited to two minutes. Underlined numbers open the sentences they count.
+</p>
 
 <section id="day">
 	<h2>The day, from opening to close</h2>
@@ -116,9 +116,13 @@
 </section>
 
 <section id="chapter-1" class="chapter">
-	<p class="eyebrow">Message 1 of 5</p>
-	<h2>Opportunities and risks</h2>
-	{@render closing(1)}
+	<header class="ch">
+		<span class="no" aria-hidden="true">1</span>
+		<p class="eyebrow">Message 1 of 5</p>
+		<h2>Opportunities and risks</h2>
+		{@render closing(1)}
+	</header>
+	<div class="body">
 	<p class="prose">
 		<Count q={{ title: 'Sentences naming an opportunity', ids: data.ch1.opp.ids }} href="{base}/topics/">{data.ch1.opp.n} of {s.statements}</Count> statements named at least one opportunity of artificial
 		intelligence and <Count q={{ title: 'Sentences naming a concern', ids: data.ch1.con.ids }} href="{base}/topics/">{data.ch1.con.n} of {s.statements}</Count> named at least one concern.
@@ -137,12 +141,17 @@
 			</table>
 		{/snippet}
 	</Figure>
+	</div>
 </section>
 
 <section id="chapter-2" class="chapter">
-	<p class="eyebrow">Message 2 of 5</p>
-	<h2>Equitable access and capacity</h2>
-	{@render closing(2)}
+	<header class="ch">
+		<span class="no" aria-hidden="true">2</span>
+		<p class="eyebrow">Message 2 of 5</p>
+		<h2>Equitable access and capacity</h2>
+		{@render closing(2)}
+	</header>
+	<div class="body">
 	<p class="prose">
 		Among the {s.states} Member States that spoke, <Count q={c2.q}>{c2.n}</Count> raised {c2.label.toLowerCase()}. A fund or dedicated financing for capacity was raised by
 		<Count q={fund.q}>{fund.n} Member States</Count> and in <Count q={{ title: 'A fund: group statements', topic: 'fund', units: data.ch2.fundGroups.ids }}>{data.ch2.fundGroups.n} of {data.ch2.fundGroups.N}</Count>
@@ -166,12 +175,17 @@
 		{/snippet}
 	</Figure>
 	<p class="prose"><a href="{base}/groups/">Compare any two groups of countries</a></p>
+	</div>
 </section>
 
 <section id="chapter-3" class="chapter">
-	<p class="eyebrow">Message 3 of 5</p>
-	<h2>Human control</h2>
-	{@render closing(3)}
+	<header class="ch">
+		<span class="no" aria-hidden="true">3</span>
+		<p class="eyebrow">Message 3 of 5</p>
+		<h2>Human control</h2>
+		{@render closing(3)}
+	</header>
+	<div class="body">
 	<Figure id="control-topics" title="The most raised topic of safety, control and rights was {lc(c3.label)}: {c3.n} of the {c3.N} Member States that spoke" subtitle="Member States raising each topic of safety, control and rights at least once.">
 		<HBars rows={data.ch3.rows} unit="Member States" label="Topics of safety, control and rights, by number of Member States" />
 		{#snippet table()}{@render rowsTable(data.ch3.rows, 'Topic', 'Member States')}{/snippet}
@@ -180,12 +194,17 @@
 		Speakers differed on how far rules should bind, on the pace of development and on military uses.
 		<a href="{base}/fault-lines/">See the lines of difference</a>, with the sentences that place each speaker.
 	</p>
+	</div>
 </section>
 
 <section id="chapter-4" class="chapter">
-	<p class="eyebrow">Message 4 of 5</p>
-	<h2>Multilingualism</h2>
-	{@render closing(4)}
+	<header class="ch">
+		<span class="no" aria-hidden="true">4</span>
+		<p class="eyebrow">Message 4 of 5</p>
+		<h2>Multilingualism</h2>
+		{@render closing(4)}
+	</header>
+	<div class="body">
 	<p class="prose">
 		Languages and cultural diversity in artificial intelligence were raised by
 		<Count q={{ title: 'Languages and culture: Member States', topic: 'language', units: data.ch4.lang.ids }}>{data.ch4.lang.n} of {data.ch4.lang.N}</Count> Member States and in
@@ -201,12 +220,17 @@
 		{listNames(data.ch4.filed.map((f) => `${f.n} in ${f.language === 'Multilingual' ? 'more than one language' : f.language}`))}. A statement filed in two versions is counted under each.
 		Statements delivered in other languages are quoted here from the English interpretation.
 	</p>
+	</div>
 </section>
 
 <section id="chapter-5" class="chapter">
-	<p class="eyebrow">Message 5 of 5</p>
-	<h2>International cooperation and the role of the United Nations</h2>
-	{@render closing(5)}
+	<header class="ch">
+		<span class="no" aria-hidden="true">5</span>
+		<p class="eyebrow">Message 5 of 5</p>
+		<h2>International cooperation and the role of the United Nations</h2>
+		{@render closing(5)}
+	</header>
+	<div class="body">
 	<p class="prose">
 		<Count q={{ title: 'Asks addressed to the United Nations', ids: data.ch5.askUN.ids }} href="{base}/asks/">{data.ch5.askUN.n} of {s.statements}</Count> statements addressed at least one request to the United
 		Nations or its bodies. <a href="{base}/asks/">See who was asked for what</a> and the <a href="{base}/ledger/">ledger of commitments, offers and proposals</a>.
@@ -215,6 +239,7 @@
 		<HBars rows={data.ch5.rows} unit="Member States" label="Topics of governance and cooperation, by number of Member States" />
 		{#snippet table()}{@render rowsTable(data.ch5.rows, 'Topic', 'Member States')}{/snippet}
 	</Figure>
+	</div>
 </section>
 
 <section id="less-heard">
@@ -244,77 +269,257 @@
 
 <section id="explore">
 	<h2>Go further</h2>
-	<div class="grid three">
-		<a class="card go" href="{base}/speakers/"><b>Speakers</b><span>Every statement, sentence by sentence, with its sources</span></a>
-		<a class="card go" href="{base}/groups/"><b>Groups</b><span>Compare what speakers from two groups of countries raised</span></a>
-		<a class="card go" href="{base}/fault-lines/"><b>Lines of difference</b><span>Where speakers took different sides, in their own words</span></a>
-		<a class="card go" href="{base}/asks/"><b>Asks</b><span>What was asked of the United Nations, Governments and industry</span></a>
-		<a class="card go" href="{base}/ledger/"><b>Ledger</b><span>Commitments, offers, proposals and dates, to follow to May 2027</span></a>
-		<a class="card go" href="{base}/long-view/"><b>Long view</b><span>Artificial intelligence in the general debate since 1946</span></a>
-	</div>
+	<ul class="go">
+		<li><a href="{base}/speakers/"><b>Speakers</b><span>Every statement, sentence by sentence, with its sources</span></a></li>
+		<li><a href="{base}/groups/"><b>Groups</b><span>Compare what speakers from two groups of countries raised</span></a></li>
+		<li><a href="{base}/fault-lines/"><b>Lines of difference</b><span>Where speakers took different sides, in their own words</span></a></li>
+		<li><a href="{base}/asks/"><b>Asks</b><span>What was asked of the United Nations, Governments and industry</span></a></li>
+		<li><a href="{base}/ledger/"><b>Ledger</b><span>Commitments, offers, proposals and dates, to follow to May 2027</span></a></li>
+		<li><a href="{base}/long-view/"><b>Long view</b><span>Artificial intelligence in the general debate since 1946</span></a></li>
+	</ul>
 </section>
 
 <style>
+	/* The opening is one field of United Nations blue with a white Hall: the flag's two colours.
+	   White is kept for the headline, the numerals and the seats; every smaller word is ink, which the blue can carry. */
 	.hero {
-		padding: 1.5rem 0 0.5rem;
+		--band: var(--field);
+		color: var(--field-ink);
+		margin-top: calc(-2.4rem - 1px);
+		padding: clamp(1.8rem, 4vw, 2.8rem) 0 clamp(2rem, 4vw, 3rem);
+	}
+	.hero .eyebrow {
+		color: var(--field-ink);
+	}
+	.hero .eyebrow i {
+		font-style: normal;
+		color: #fff;
+		margin: 0 0.15em;
+	}
+	.hero h1 {
+		color: #fff;
+		font-size: clamp(2.6rem, 6.6vw, 5rem);
+		line-height: 0.98;
+		margin: 0 0 0.45em;
+		max-width: 15em;
+	}
+	.hero h1 em {
+		display: block;
+		font-style: normal;
+		font-weight: 400;
+		color: var(--field-ink);
+		font-size: 0.62em;
+		line-height: 1.12;
+		letter-spacing: -0.012em;
+		margin-top: 0.18em;
+	}
+	.hero .lede {
+		color: var(--field-ink);
+		max-width: 41rem;
+		margin-bottom: clamp(1.5rem, 4vw, 2.4rem);
+	}
+	@media (min-width: 68rem) {
+		.top {
+			display: grid;
+			grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+			gap: 3.5rem;
+			align-items: end;
+		}
+		.hero h1 {
+			margin-bottom: 0;
+			font-size: clamp(3.4rem, 5.4vw, 4.6rem);
+		}
+		.hero .lede {
+			font-size: 1.22rem;
+			margin-bottom: 0.35rem;
+		}
+		.hero :global(.stage) {
+			margin-top: 1.2rem;
+		}
 	}
 	.stats {
-		margin: 1.5rem 0;
+		display: grid;
+		gap: 1.4rem 2.5rem;
+		margin: 2.4rem 0 0;
+		padding-top: 1.6rem;
+		border-top: 1px solid var(--field-line);
 	}
+	.stats div {
+		display: grid;
+		gap: 0.3rem;
+		align-content: start;
+	}
+	.stats dt {
+		font: 500 clamp(2.6rem, 5vw, 3.6rem) / 1 var(--serif);
+		font-variant-numeric: lining-nums;
+		letter-spacing: -0.02em;
+		color: #fff;
+	}
+	.stats dt small {
+		font-size: 0.5em;
+		color: var(--field-ink);
+		letter-spacing: 0;
+	}
+	.stats dd {
+		margin: 0;
+		font-size: 0.9rem;
+		line-height: 1.5;
+		max-width: 24rem;
+	}
+	@media (min-width: 52rem) {
+		.stats {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+	.read {
+		margin: 2.4rem 0 0;
+	}
+	#day h2 {
+		margin-top: 1.6em;
+	}
+
+	/* The five messages: a number, the President's words, then the evidence. */
 	.chapter {
-		border-top: 1px solid var(--rule);
-		margin-top: 3.5rem;
-		padding-top: 2.2rem;
+		border-top: 1px solid var(--ink);
+		margin-top: 4.5rem;
+		padding-top: 1.6rem;
 	}
-	.chapter h2 {
-		margin-top: 0;
+	.ch {
+		position: relative;
+	}
+	.ch .no {
+		display: block;
+		font: 300 clamp(4.5rem, 9vw, 7rem) / 0.8 var(--serif);
+		font-variant-numeric: lining-nums;
+		color: var(--un);
+		margin: 0.1em 0 0.25em -0.04em;
+	}
+	.ch .eyebrow {
+		margin-bottom: 0.5rem;
+	}
+	.ch h2 {
+		margin: 0 0 0.7em;
 	}
 	.pga {
-		margin: 1rem 0 1.5rem;
-		padding: 0.2rem 0 0.2rem 1.1rem;
-		border-left: 4px solid var(--un);
-		max-width: 40rem;
+		margin: 0 0 1.6rem;
+		padding: 0;
+		max-width: 38rem;
 	}
 	.pga p {
-		font-size: 1.25rem;
-		line-height: 1.4;
-		margin: 0 0 0.3rem;
-		font-weight: 500;
+		font: 400 1.32rem/1.4 var(--serif);
+		letter-spacing: -0.003em;
+		margin: 0 0 0.45em;
+	}
+	.pga p:first-child::before {
+		content: '“';
+		color: var(--un);
+		font-size: 1.7em;
+		line-height: 0;
+		vertical-align: -0.28em;
+		margin-right: 0.06em;
+	}
+	.pga p:last-of-type::after {
+		content: '”';
+		color: var(--un);
 	}
 	.pga footer {
-		font-size: 0.82rem;
+		font-size: 0.8rem;
+		line-height: 1.5;
 		color: var(--ink-2);
-		margin-top: 0.5rem;
+		margin-top: 0.8rem;
 	}
+	.chapter .body > :global(figure:first-child) {
+		margin-top: 0;
+	}
+	@media (min-width: 68rem) {
+		.chapter {
+			display: grid;
+			grid-template-columns: minmax(0, 21.5rem) minmax(0, 1fr);
+			gap: 0 4rem;
+			align-items: start;
+		}
+		.pga p {
+			font-size: 1.2rem;
+		}
+	}
+	@media (min-width: 68rem) and (min-height: 46rem) {
+		.ch {
+			position: sticky;
+			top: 4.2rem;
+		}
+	}
+
 	.go {
-		text-decoration: none;
-		color: var(--ink);
+		list-style: none;
+		margin: 1.4rem 0 0;
+		padding: 0;
 		display: grid;
-		gap: 0.2rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+		column-gap: 2.5rem;
+		border-top: 1px solid var(--ink);
+		counter-reset: go;
 	}
-	.go:hover {
-		border-color: var(--ink-2);
+	.go li {
+		border-bottom: 1px solid var(--rule);
+	}
+	.go a {
+		counter-increment: go;
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		gap: 0.15rem 0.9rem;
+		padding: 1.1rem 0.4rem 1.2rem 0;
+		height: 100%;
+		color: var(--ink);
+		text-decoration: none;
+		transition: background-color 0.15s;
+	}
+	.go a::before {
+		content: counter(go, decimal-leading-zero);
+		font: 500 0.74rem/2.1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--ink-2);
+		grid-row: 1 / 3;
+	}
+	.go a::after {
+		content: '→';
+		grid-column: 3;
+		grid-row: 1;
+		color: var(--ink-2);
+		transition:
+			transform 0.2s,
+			color 0.2s;
+	}
+	.go a:hover::after {
+		transform: translateX(4px);
+		color: var(--link);
 	}
 	.go b {
+		font: 500 1.35rem/1.2 var(--serif);
+		letter-spacing: -0.01em;
+		grid-column: 2;
+	}
+	.go a:hover b {
 		color: var(--link);
 	}
 	.go span {
 		font-size: 0.9rem;
 		color: var(--ink-2);
+		grid-column: 2 / 4;
 	}
 	.invited {
 		list-style: none;
 		padding: 0;
-		margin: 1.25rem 0 0.5rem;
+		margin: 1.6rem 0 0.6rem;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(9.75rem, 1fr));
-		gap: 1rem 1.25rem;
+		gap: 1.1rem 1.25rem;
 	}
 	.invited li {
 		display: flex;
 		flex-direction: column;
 		gap: 0.3rem;
 		font-size: 0.92rem;
+		line-height: 1.35;
 	}
 	.invited .none {
 		display: flex;
@@ -325,10 +530,15 @@
 		height: 44px;
 		padding: 7px 12px;
 		border: 1px solid var(--rule);
-		border-radius: 6px;
+		border-radius: 8px;
 		box-sizing: content-box;
 		font-size: 0.8rem;
 		line-height: 1.25;
 		color: var(--ink-2);
+	}
+	@media print {
+		.hero {
+			margin-top: 0;
+		}
 	}
 </style>

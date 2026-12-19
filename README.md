@@ -38,6 +38,7 @@ With the preview running, from `web/` (the browser checks need `npx playwright i
 node scripts/evidence.mjs   <address>   # every number opens the sentences it counts
 node scripts/functional.mjs <address>   # address state, chart links, keyboard, print
 node scripts/axe.mjs        <address>   # WCAG 2.1 A and AA, light and dark, desktop and phone
+node scripts/charttext.mjs  <address>   # no chart label is cut off or runs into another
 ```
 
 ## How the data was made

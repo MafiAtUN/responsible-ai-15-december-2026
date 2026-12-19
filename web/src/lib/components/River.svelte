@@ -34,12 +34,13 @@
 	});
 	// Section labels sit under their span; one that would run into its neighbour drops a line.
 	const marks = $derived.by(() => {
-		const ends = [-Infinity, -Infinity];
+		const ends = [-Infinity, -Infinity, -Infinity];
 		return spans.map((sp) => {
 			const text = narrow ? sp.short : sp.label;
-			const half = (text.length * 6.3) / 2;
+			const half = (text.length * 7) / 2;
 			const cx = Math.min(m.l + iw - half, Math.max(m.l + half, (x(sp.i0) + x(sp.i1)) / 2));
-			const row = cx - half < ends[0] + 8 ? 1 : 0;
+			const free = ends.findIndex((end) => cx - half >= end + 10);
+			const row = free < 0 ? ends.length - 1 : free;
 			ends[row] = cx + half;
 			return { ...sp, text, x: cx, row };
 		});

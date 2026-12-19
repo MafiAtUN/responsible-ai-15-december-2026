@@ -41,6 +41,31 @@ await page.waitForTimeout(300);
 const some = await page.locator('table tbody tr').count();
 check('speakers: the filter narrows the list and the address changes', some > 0 && some < all && page.url().includes('?'), `${all} -> ${some} rows, ${page.url().replace(base, '')}`);
 
+// 1b. The Hall: choosing a topic changes which seats are full, and the address carries the choice.
+await page.goto(base + '/', { waitUntil: 'networkidle' });
+const full0 = await page.locator('#the-hall .seat.on').count();
+await page.locator('#the-hall select').selectOption('fund');
+await page.waitForTimeout(300);
+const full1 = await page.locator('#the-hall .seat.on').count();
+const said = await page.locator('#the-hall .sum').textContent();
+check('hall: choosing a topic changes the full seats, states the counts and is kept in the address', full1 > 0 && full1 < full0 && /of 82/.test(said ?? '') && /topic=fund/.test(page.url()), `${full0} -> ${full1} full, ${page.url().replace(base, '')}`);
+const seats = await page.locator('#the-hall svg .seat:not(.mark)').count();
+check('hall: one seat for each of the 193 Member States', seats === 193, `${seats} seats`);
+
+// 1c. Find: the slash key opens the search, typing narrows it, Enter opens the first result.
+await page.goto(base + '/topics/', { waitUntil: 'networkidle' });
+await page.keyboard.press('/');
+await page.waitForSelector('dialog[aria-label^="Find"][open]');
+await page.keyboard.type('irel');
+await page.waitForSelector('dialog[aria-label^="Find"] li a');
+const firstHit = await page.locator('dialog[aria-label^="Find"] li a .t').first().textContent();
+await page.keyboard.press('Enter');
+await page.waitForURL(/\/speakers\/S\d+\/$/, { timeout: 8000 }).catch(() => {});
+await page.waitForTimeout(700);
+const h1 = await page.locator('h1').first().textContent();
+const shut = await page.evaluate(() => !document.querySelector('dialog[aria-label^="Find"]').open);
+check('find: "/" opens the search, typing narrows it, Enter opens the first result and closes it', firstHit === 'Ireland' && h1 === 'Ireland' && shut, `${firstHit} -> ${page.url().replace(base, '')}`);
+
 // 2. A chart gives its own link, and saves itself as an image.
 await page.goto(base + '/', { waitUntil: 'networkidle' });
 const fig = page.locator('figure[id]').first();
@@ -95,7 +120,7 @@ check('keyboard: each of the first 25 focus stops shows a focus ring', invisible
 // 4. Print: the page prints without the banner, the navigation or the buttons.
 await page.goto(base + '/groups/', { waitUntil: 'networkidle' });
 await page.emulateMedia({ media: 'print' });
-const hidden = await page.evaluate(() => ['.banner', 'header.site nav', 'figure button'].map((s) => { const el = document.querySelector(s); return !el || el.getClientRects().length === 0; }));
+const hidden = await page.evaluate(() => ['.banner', 'nav.site-nav', 'figure button'].map((s) => { const el = document.querySelector(s); return !el || el.getClientRects().length === 0; }));
 check('print: banner, navigation and chart buttons are not printed', hidden.every(Boolean), JSON.stringify(hidden));
 await page.emulateMedia({ media: 'screen' });
 

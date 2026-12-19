@@ -129,14 +129,14 @@
 	.t0 {
 		fill: var(--ink-2);
 	}
-	.t4,
 	.t5,
 	.t6 {
 		fill: #fff;
 	}
 	.t1,
 	.t2,
-	.t3 {
+	.t3,
+	.t4 {
 		fill: #0b0b0b;
 	}
 	@media (prefers-color-scheme: dark) {

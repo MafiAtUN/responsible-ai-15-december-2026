@@ -12,44 +12,51 @@
 
 <svelte:head><title>{e.name} · Responsible AI, 15 December 2026</title><meta name="description" content="{e.name} at the informal plenary meeting of the General Assembly on responsible AI, 15 December 2026: the statement in full, with the source of every sentence." /></svelte:head>
 
-<p class="eyebrow"><a href="{base}/speakers/">Speakers</a> · {e.kindLabel}</p>
-<h1>{e.name}</h1>
-{#if e.logo}
-	<p class="logo"><img src="{base}/logos/{e.logo.file}" alt="Logo of {e.logo.org}" width="132" height="44" /> <span class="muted small">Shown to identify the organization. It does not imply endorsement.</span></p>
-{/if}
-<p class="lede">
-	{#if e.person}{e.person}{#if e.role}, {e.role}{/if}. {/if}
-	{#if e.deliveredBy}Statement delivered by {e.deliveredBy}. {/if}
-	{#if e.statementNo}Statement {e.statementNo} of {e.nStatements} in the plenary segment, {data.units[0].session} session.{:else if data.units.length === 1}Spoke in the {data.units[0].session} session.{:else}{data.units.length} turns across the day.{/if}
-	{#if e.cut} The microphone was cut at the time limit.{/if}
-</p>
-
-<p class="note">
-	{#if allTranscript}
-		<strong>Automatic transcript.</strong> No English text of this statement was filed, so every sentence below comes from the automatic transcript of United Nations Web TV and may contain errors.
-		For statements delivered in another language, it is a transcript of the interpretation.
-	{:else}
-		<strong>{e.nFiled} of {e.nSentences} sentences are shown in the wording filed by the speaker.</strong> The others come from the automatic transcript of United Nations Web TV and may contain
-		errors. Each sentence is marked.
+<header class="sp">
+	<p class="eyebrow"><a href="{base}/speakers/">Speakers</a> · {e.kindLabel}</p>
+	<h1>{e.name}</h1>
+	{#if e.logo}
+		<p class="logo"><img src="{base}/logos/{e.logo.file}" alt="Logo of {e.logo.org}" width="132" height="44" /> <span class="muted small">Shown to identify the organization. It does not imply endorsement.</span></p>
 	{/if}
-	The video is the authoritative record of what was said.
-</p>
+	<p class="lede">
+		{#if e.person}{e.person}{#if e.role}, {e.role}{/if}. {/if}
+		{#if e.deliveredBy}Statement delivered by {e.deliveredBy}. {/if}
+		{#if e.statementNo}Statement {e.statementNo} of {e.nStatements} in the plenary segment, {data.units[0].session} session.{:else if data.units.length === 1}Spoke in the {data.units[0].session} session.{:else}{data.units.length} turns across the day.{/if}
+		{#if e.cut} The microphone was cut at the time limit.{/if}
+	</p>
+</header>
 
-<div class="grid two meta">
+<div class="facts">
 	<div>
-		{#if data.groups.length}
+		<h2 class="h">Sources</h2>
+		<ul class="plain">
+			{#each data.units as u}
+				{#each u.texts as t}
+					<li><a href={t.url} rel="external">{t.label}</a>{#if t.language}{' '}({t.language}){/if}</li>
+				{/each}
+			{/each}
+			<li><a href={data.units[0].video} rel="external">Video of the {data.units[0].session} session, United Nations Web TV</a></li>
+			<li><a href={data.units[0].transcript} rel="external">Automatic transcript of the {data.units[0].session} session</a></li>
+		</ul>
+	</div>
+	{#if data.groups.length}
+		<div>
 			<h2 class="h">Groups of countries</h2>
 			<ul class="chips">{#each data.groups as g}<li><a class="chip" href="{base}/groups/#roster">{g.label}</a></li>{/each}</ul>
-		{/if}
-		{#if data.aligned.length}
+		</div>
+	{/if}
+	{#if data.aligned.length}
+		<div>
 			<h2 class="h">Aligned itself in the Hall with</h2>
 			<ul class="plain">
 				{#each data.aligned as a}
 					<li><a href="{base}/speakers/{a.id}/">{a.name}</a> · <Count q={{ title: `${e.name}: alignment`, ids: [a.evidence] }} href="#{a.evidence}" plain>the sentence</Count></li>
 				{/each}
 			</ul>
-		{/if}
-		{#if data.spokeFor}
+		</div>
+	{/if}
+	{#if data.spokeFor}
+		<div>
 			<h2 class="h">Spoke for</h2>
 			<p class="small">
 				{#if data.spokeFor.known}{data.spokeFor.members.length} States. {data.spokeFor.basis}.{:else}{data.spokeFor.basis}.{/if}
@@ -57,24 +64,22 @@
 			{#if data.spokeFor.known}
 				<details class="small"><summary>List of States</summary><p>{data.spokeFor.names.join(', ')}</p></details>
 			{/if}
-		{/if}
-	</div>
-	<div>
-		<h2 class="h">Sources</h2>
-		<ul class="plain">
-			{#each data.units as u}
-				{#each u.texts as t}
-					<li><a href={t.url} rel="external">{t.label}</a>{#if t.language} ({t.language}){/if}</li>
-				{/each}
-			{/each}
-			<li><a href={data.units[0].video} rel="external">Video of the {data.units[0].session} session, United Nations Web TV</a></li>
-			<li><a href={data.units[0].transcript} rel="external">Automatic transcript of the {data.units[0].session} session</a></li>
-		</ul>
-	</div>
+		</div>
+	{/if}
 </div>
 
-<section>
+<section class="said">
 	<h2>{data.units.length === 1 ? 'The statement' : 'What was said, turn by turn'}</h2>
+	<p class="note">
+		{#if allTranscript}
+			<strong>Automatic transcript.</strong> No English text of this statement was filed, so every sentence below comes from the automatic transcript of United Nations Web TV and may contain errors.
+			For statements delivered in another language, it is a transcript of the interpretation.
+		{:else}
+			<strong>{e.nFiled} of {e.nSentences} sentences are shown in the wording filed by the speaker.</strong> The others come from the automatic transcript of United Nations Web TV and may contain
+			errors. Each sentence is marked.
+		{/if}
+		The video is the authoritative record of what was said.
+	</p>
 	{#if anyRaw}
 		<p><label class="tog"><input type="checkbox" bind:checked={raw} /> Show the automatic transcript wording for every sentence</label></p>
 	{/if}
@@ -82,9 +87,13 @@
 		<article id={u.id}>
 			{#if data.units.length > 1}<h3>{u.part ?? `Turn ${u.order} of the ${data.nTurns} turns of the day`}</h3>{/if}
 			<ol class="sent">
-				{#each u.sentences as s (s.id)}
-					<li id={s.id} class:acc={s.acc}>
-						<p class="t">{raw && s.raw ? s.raw : s.t}</p>
+				{#each u.sentences as s, i (s.id)}
+					<li id={s.id} class:acc={s.acc} class:filed={s.w === 'f' && !(raw && s.raw)}>
+						<span class="n" aria-hidden="true">{i + 1}</span>
+						<div class="q">
+							<p class="t">{raw && s.raw ? s.raw : s.t}</p>
+							{#if s.note}{#each s.note as n}<p class="nt">{n}</p>{/each}{/if}
+						</div>
 						<p class="m">
 							<span class="src" class:f={s.w === 'f' && !(raw && s.raw)}>{s.w === 'f' && !(raw && s.raw) ? 'As filed' : 'Automatic transcript'}</span>
 							{#each s.tp as t}<a class="tag" href="{base}/topics/{t}/">{data.topics[t]}</a>{/each}
@@ -93,7 +102,6 @@
 							{#if s.manual}<span class="fx">sorted by hand</span>{/if}
 							{#if s.acc}<span class="fx">refers to another State; shown only here</span>{/if}
 						</p>
-						{#if s.note}{#each s.note as n}<p class="nt">{n}</p>{/each}{/if}
 					</li>
 				{/each}
 			</ol>
@@ -193,83 +201,157 @@
 {/if}
 
 <style>
-	.h {
-		font-size: 0.82rem;
-		text-transform: uppercase;
-		letter-spacing: 0.07em;
-		color: var(--ink-2);
-		margin: 1.2rem 0 0.4rem;
+	.sp h1 {
+		margin-bottom: 0.35em;
 	}
-	.meta {
-		margin-top: 1rem;
+	.sp .lede {
+		margin-bottom: 1.6rem;
+	}
+	.h {
+		font: var(--label);
+		text-transform: uppercase;
+		letter-spacing: 0.09em;
+		color: var(--ink-2);
+		margin: 0 0 0.6rem;
+		max-width: none;
+	}
+	/* The card of the record: where the words come from and whom the speaker stands with. */
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: 1.4rem 2.5rem;
+		border-top: 1px solid var(--ink);
+		border-bottom: 1px solid var(--rule);
+		padding: 1.1rem 0 0.9rem;
+		font-size: 0.93rem;
 	}
 	.plain {
 		list-style: none;
 		padding: 0;
 	}
 	.plain li {
-		margin-bottom: 0.35rem;
+		margin-bottom: 0.4rem;
 	}
+	.said h2 {
+		margin-top: 1.5em;
+	}
+	.said .note {
+		margin-bottom: 1.2rem;
+	}
+	/* The words spoken are set in the serif; what the site says about them is in the sans. */
 	.sent {
 		list-style: none;
 		padding: 0;
-		max-width: 46rem;
+		margin: 0 0 2rem;
+		border-top: 1px solid var(--ink);
 	}
 	.sent li {
-		padding: 0.55rem 0 0.55rem 0.9rem;
-		border-left: 3px solid var(--rule);
-		margin-bottom: 0.3rem;
-		scroll-margin-top: 6rem;
+		display: grid;
+		grid-template-columns: 2rem minmax(0, 1fr);
+		gap: 0.3rem 0.6rem;
+		padding: 0.95rem 0 1rem;
+		border-bottom: 1px solid var(--rule);
+		scroll-margin-top: 5rem;
+		transition: background-color 0.3s;
 	}
 	.sent li:target {
-		border-left-color: var(--un);
 		background: var(--plane);
+		box-shadow: inset 3px 0 0 var(--un);
+	}
+	.n {
+		font: 400 0.72rem/2.1 var(--mono);
+		color: var(--ink-2);
+		text-align: right;
+		padding-right: 0.2rem;
+		font-variant-numeric: tabular-nums;
+		user-select: none;
+	}
+	.sent li:target .n {
+		color: var(--ink);
 	}
 	.t {
-		margin: 0 0 0.2rem;
+		margin: 0;
+		font: 400 1.16rem/1.48 var(--serif);
+		letter-spacing: -0.003em;
+		max-width: 41rem;
 	}
 	.m {
+		grid-column: 2;
 		margin: 0;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.25rem 0.4rem;
-		font-size: 0.76rem;
+		gap: 0.3rem 0.4rem;
+		font-size: 0.75rem;
 		color: var(--ink-2);
 		align-items: center;
+		align-content: start;
 	}
 	.src {
-		font-weight: 600;
+		font: var(--label);
+		font-size: 0.66rem;
+		letter-spacing: 0.07em;
+		text-transform: uppercase;
+		margin-right: 0.3rem;
 	}
-	.nt {
-		margin: 0.25rem 0 0;
-		font-size: 0.78rem;
-		color: var(--ink-2);
-		font-style: italic;
+	.src::before {
+		content: '';
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		border: 1.5px solid var(--mute);
+		margin-right: 0.4rem;
+		vertical-align: -0.02em;
 	}
 	.src.f {
 		color: var(--ink);
+	}
+	.src.f::before {
+		background: var(--ink);
+		border-color: var(--ink);
+	}
+	.nt {
+		margin: 0.35rem 0 0;
+		font-size: 0.8rem;
+		color: var(--ink-2);
+		font-style: italic;
+		max-width: 41rem;
 	}
 	.tag,
 	.act,
 	.fx {
 		border-radius: 999px;
-		padding: 0 0.5rem;
-		line-height: 1.6;
+		padding: 0 0.55rem;
+		line-height: 1.7;
 	}
 	.tag {
 		background: var(--chip);
 		color: var(--ink);
 		text-decoration: none;
+		transition: background-color 0.15s;
 	}
 	.tag:hover {
-		outline: 1px solid var(--ink-2);
+		background: var(--accent-soft);
 	}
 	.act {
-		border: 1px solid var(--axis);
+		box-shadow: inset 0 0 0 1px var(--axis);
 	}
 	.fx {
 		background: var(--warn-bg);
 		color: var(--warn-ink);
+	}
+	@media (min-width: 64rem) {
+		.sent li {
+			grid-template-columns: 2.4rem minmax(0, 1fr) 17.5rem;
+			gap: 0 1.6rem;
+		}
+		.m {
+			grid-column: 3;
+			padding-top: 0.3rem;
+		}
+		.src {
+			flex-basis: 100%;
+		}
 	}
 	.tog {
 		font-size: 0.9rem;
@@ -285,5 +367,11 @@
 		cursor: pointer;
 		color: var(--link);
 		margin: 1rem 0 0.6rem;
+	}
+	details .sent li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	details .sent .m {
+		grid-column: 1;
 	}
 </style>

@@ -2,12 +2,15 @@
 	// A profile of one group over the eight families of topics. All profiles share one scale:
 	// the outer ring is every speaker of the group.
 	import { tipOn } from '$lib/tip.svelte.js';
-	let { title, sub, axes, size = 230 } = $props();
-	const c = $derived(size / 2);
-	const R = $derived(size / 2 - 46);
+	// The drawing is wider than it is tall: the names of the families sit to the left and right of the rings,
+	// and the longest of them (Sovereignty, Development) must fit inside the picture.
+	let { title, sub, axes, width = 320, height = 232 } = $props();
+	const cx = $derived(width / 2);
+	const cy = $derived(height / 2);
+	const R = $derived(height / 2 - 44);
 	const pt = (i, v) => {
 		const a = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
-		return [c + Math.cos(a) * R * v, c + Math.sin(a) * R * v];
+		return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v];
 	};
 	const poly = $derived(axes.map((a, i) => pt(i, a.N ? a.n / a.N : 0).join(',')).join(' '));
 	const ring = (v) => axes.map((a, i) => pt(i, v).join(',')).join(' ');
@@ -16,14 +19,14 @@
 <div class="r">
 	<h3>{title}</h3>
 	<p class="muted small">{sub}</p>
-	<svg width={size} height={size} viewBox="0 0 {size} {size}" role="img" aria-label="{title}: {axes.map((a) => `${a.label} ${a.n} of ${a.N}`).join('; ')}">
+	<svg {width} {height} viewBox="0 0 {width} {height}" role="img" aria-label="{title}: {axes.map((a) => `${a.label} ${a.n} of ${a.N}`).join('; ')}">
 		<polygon points={ring(1)} class="ringl" />
 		<polygon points={ring(0.5)} class="ringl" />
 		{#each axes as a, i}
 			{@const e = pt(i, 1)}
-			{@const l = pt(i, 1.2)}
-			<line x1={c} y1={c} x2={e[0]} y2={e[1]} class="ringl" />
-			<text x={l[0]} y={l[1] + 4} text-anchor={Math.abs(l[0] - c) < 8 ? 'middle' : l[0] > c ? 'start' : 'end'} class="ax">{a.label}</text>
+			{@const l = pt(i, 1.17)}
+			<line x1={cx} y1={cy} x2={e[0]} y2={e[1]} class="ringl" />
+			<text x={l[0]} y={l[1] + 4} text-anchor={Math.abs(l[0] - cx) < 8 ? 'middle' : l[0] > cx ? 'start' : 'end'} class="ax">{a.label}</text>
 		{/each}
 		<polygon points={poly} class="shape" />
 		{#each axes as a, i}
@@ -74,7 +77,7 @@
 		fill: transparent;
 	}
 	.ax {
-		font-size: 10.5px;
+		font-size: 11px;
 		fill: var(--ink-2);
 	}
 </style>

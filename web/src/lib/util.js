@@ -24,7 +24,7 @@ const PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharr
 	'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline', 'letter-spacing'];
 
 /** Save a chart as a PNG. Styles are resolved first, so the file does not depend on the page. */
-export async function savePng(svg, name, title, source) {
+export async function savePng(svg, name, title, source, theme = null) {
 	const clone = svg.cloneNode(true);
 	const from = [svg, ...svg.querySelectorAll('*')];
 	const to = [clone, ...clone.querySelectorAll('*')];
@@ -51,9 +51,9 @@ export async function savePng(svg, name, title, source) {
 	c.height = (h + head + foot + pad) * k;
 	const g = c.getContext('2d');
 	g.scale(k, k);
-	g.fillStyle = cs.backgroundColor;
+	g.fillStyle = theme?.bg ?? cs.backgroundColor;
 	g.fillRect(0, 0, c.width, c.height);
-	g.fillStyle = cs.color;
+	g.fillStyle = theme?.fg ?? cs.color;
 	g.font = `600 17px ${cs.fontFamily}`;
 	if (title) wrapText(g, title, pad, 34, w, 22);
 	g.drawImage(img, pad, head, w, h);

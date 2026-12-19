@@ -8,6 +8,8 @@ export default {
 	kit: {
 		adapter: adapter({ fallback: null, strict: true }),
 		paths: { base, relative: false },
+		// The style sheets are small: they travel inside the page, so the first paint waits for one file, not nine.
+		inlineStyleThreshold: 60000,
 		prerender: { handleHttpError: 'fail', handleMissingId: 'warn' },
 		// Scripts and styles are served from this origin only. No inline script except
 		// SvelteKit's own start-up block, which carries a hash.
